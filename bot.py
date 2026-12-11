@@ -33,6 +33,7 @@ if not TOKEN:
 # =====================================
 
 TARGET_USER_ID = 1215940150866219019
+TARGET_CHANNEL_ID = 1553381648425287792
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -104,24 +105,36 @@ LARPS = [
 async def on_ready():
     print("=" * 40)
     print(f"Logged in as: {client.user}")
-    print(f"Targeting: {TARGET_USER_ID}")
+    print(f"Targeting user: {TARGET_USER_ID}")
+    print(f"Allowed channel: {TARGET_CHANNEL_ID}")
     print("GOAT LARP MODE ACTIVATED")
+    print("Replies delete after 5 seconds")
     print("=" * 40)
 
 
 @client.event
 async def on_message(message):
+
     if message.author.bot:
         return
 
     if message.author.id != TARGET_USER_ID:
         return
 
+    if message.channel.id != TARGET_CHANNEL_ID:
+        return
+
     reply = random.choice(LARPS)
 
     try:
-        await message.reply(reply, mention_author=False)
+        bot_message = await message.reply(
+            reply,
+            mention_author=False
+        )
+
         print(f"[GOAT LARP] {reply}")
+
+        await bot_message.delete(delay=5)
 
     except discord.HTTPException as error:
         print(f"[ERROR] {error}")
