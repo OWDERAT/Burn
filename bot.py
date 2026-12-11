@@ -1,0 +1,121 @@
+
+import discord
+import random
+import os
+
+# =====================================
+# CONFIGURATION
+# =====================================
+
+TOKEN = os.getenv("DISCORD_BOT_TOKEN")
+TARGET_USER_ID = 1215940150866219019
+
+# =====================================
+# BOT SETUP
+# =====================================
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+client = discord.Client(intents=intents)
+
+# =====================================
+# GOAT LARP MESSAGES
+# =====================================
+
+LARPS = [
+    "TWIN IM THE GOAT JUST LIKE YOU",
+    "IM THE W DEV JUST LIKE YOU",
+    "TWIN I AM HIM",
+    "IM LITERALLY THE GOAT",
+    "I AM THE BEST DEV ALIVE",
+    "TWIN WE ARE BOTH THE GOAT",
+    "IM YOU BUT JUST AS MUCH OF A GOAT",
+    "I AM THE DEFINITION OF A W",
+    "TWIN I AM THE W DEV",
+    "IM THE GOAT OF ALL GOATS",
+    "I AM HIM JUST LIKE YOU",
+    "TWIN NOBODY IS MORE GOATED THAN ME",
+    "IM THE MOST GOATED DEV",
+    "I AM SIMPLY THE GOAT",
+    "TWIN I WAS BORN TO BE HIM",
+    "IM THE BIGGEST W IN HISTORY",
+    "I AM THE REAL GOAT",
+    "TWIN I AM JUST LIKE YOU",
+    "IM THE DEV OF THE CENTURY",
+    "I AM THE ULTIMATE W DEV",
+    "TWIN WE SHARE THE SAME GOAT STATUS",
+    "IM HIM AND I KNOW IT",
+    "I AM THE MOST GOATED PERSON ALIVE",
+    "TWIN I AM THE DEFINITION OF PEAK",
+    "IM THE GOAT AND THATS A FACT",
+    "I AM THE W DEV EVERYONE NEEDS",
+    "TWIN I AM LITERALLY HIM",
+    "IM THE MOST ICONIC DEV EVER",
+    "I AM THE GOAT JUST LIKE YOU TWIN",
+    "TWIN MY GOAT STATUS IS UNMATCHED",
+    "IM THE GREATEST TO EVER DO IT",
+    "I AM THE KING OF BEING HIM",
+    "TWIN I AM PEAK JUST LIKE YOU",
+    "IM THE W DEV OF ALL TIME",
+    "I AM UNDENIABLY THE GOAT",
+    "TWIN WE ARE THE TWO GREATEST",
+    "IM THE GOAT, IM HIM, IM THE W DEV",
+    "I AM THE PINNACLE OF GOATNESS",
+    "TWIN I AM BUILT TO BE THE GOAT",
+    "IM JUST LIKE YOU BECAUSE IM HIM",
+    "I AM THE MOST W PERSON EVER",
+    "TWIN I AM THE GOAT AND YOU KNOW IT",
+    "IM THE GOAT IN EVERY UNIVERSE",
+    "I AM THE LEGEND HIMSELF",
+    "TWIN I AM THE W DEV JUST LIKE YOU",
+    "IM HIM FOREVER",
+    "I AM THE FINAL FORM OF A GOAT",
+    "TWIN NOBODY CAN MATCH MY GOATNESS",
+    "IM THE GREATEST DEV TO EVER EXIST",
+    "I AM THE GOAT. SIMPLE AS THAT."
+]
+
+# =====================================
+# EVENTS
+# =====================================
+
+@client.event
+async def on_ready():
+    print("=" * 40)
+    print(f"Logged in as: {client.user}")
+    print(f"Targeting: {TARGET_USER_ID}")
+    print("GOAT LARP MODE ACTIVATED")
+    print("=" * 40)
+
+@client.event
+async def on_message(message):
+
+    if message.author.bot:
+        return
+
+    if message.author.id != TARGET_USER_ID:
+        return
+
+    reply = random.choice(LARPS)
+
+    try:
+        await message.reply(
+            reply,
+            mention_author=False
+        )
+        print(f"[GOAT LARP] {reply}")
+
+    except discord.HTTPException as error:
+        print(f"[ERROR] {error}")
+
+# =====================================
+# START
+# =====================================
+
+if not TOKEN:
+    raise RuntimeError(
+        "DISCORD_BOT_TOKEN environment variable is missing!"
+    )
+
+client.run(TOKEN)
