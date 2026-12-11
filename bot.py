@@ -1,18 +1,38 @@
 
-import discord
-import random
 import os
+import random
+from pathlib import Path
+
+import discord
+from dotenv import load_dotenv
+
+# =====================================
+# ENVIRONMENT
+# =====================================
+
+env_paths = [
+    Path.cwd() / ".env",
+    Path("/home/container/.env"),
+    Path("/.env"),
+]
+
+for env_path in env_paths:
+    if env_path.is_file():
+        load_dotenv(env_path)
+        print(f"Loaded environment file: {env_path}")
+
+TOKEN = os.getenv("DISCORD_BOT_TOKEN")
+
+if not TOKEN:
+    raise RuntimeError(
+        "DISCORD_BOT_TOKEN is missing. Check the Wispbyte environment file."
+    )
 
 # =====================================
 # CONFIGURATION
 # =====================================
 
-TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 TARGET_USER_ID = 1215940150866219019
-
-# =====================================
-# BOT SETUP
-# =====================================
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -88,9 +108,9 @@ async def on_ready():
     print("GOAT LARP MODE ACTIVATED")
     print("=" * 40)
 
+
 @client.event
 async def on_message(message):
-
     if message.author.bot:
         return
 
@@ -100,22 +120,15 @@ async def on_message(message):
     reply = random.choice(LARPS)
 
     try:
-        await message.reply(
-            reply,
-            mention_author=False
-        )
+        await message.reply(reply, mention_author=False)
         print(f"[GOAT LARP] {reply}")
 
     except discord.HTTPException as error:
         print(f"[ERROR] {error}")
 
+
 # =====================================
 # START
 # =====================================
-
-if not TOKEN:
-    raise RuntimeError(
-        "DISCORD_BOT_TOKEN environment variable is missing!"
-    )
 
 client.run(TOKEN)
